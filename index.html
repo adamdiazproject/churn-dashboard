@@ -1,0 +1,415 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg0:#0f1117;--bg1:#181c25;--bg2:#1e2330;--bg3:#252b3a;--bg4:#2d3347;
+  --bd:#ffffff14;--bd2:#ffffff22;--bd3:#ffffff33;
+  --t1:#f0f2f7;--t2:#9aa0b4;--t3:#5a6070;
+  --acc:#5b8def;--acc2:#3d6fd4;
+  --grn:#3ecf7a;--grn-bg:#0d2e1f;
+  --red:#f06060;--red-bg:#2a1111;
+  --amb:#f0a840;--amb-bg:#2a1e08;
+  --tel:#38c9a8;--tel-bg:#0a2820;
+  --pur:#9b7ef0;--pur-bg:#1a1430;
+}
+body{font-family:var(--font-sans,system-ui,sans-serif);background:var(--bg0);color:var(--t1);font-size:13px}
+.shell{border-radius:14px;overflow:hidden;border:1px solid var(--bd2);background:var(--bg0);display:flex;flex-direction:column}
+.nav{background:var(--bg1);border-bottom:1px solid var(--bd);padding:0 18px;display:flex;align-items:center;justify-content:space-between}
+.nav-tabs{display:flex}
+.nav-tab{padding:13px 18px;font-size:12px;font-weight:500;color:var(--t3);cursor:pointer;border-bottom:2px solid transparent;letter-spacing:0.02em}
+.nav-tab:hover{color:var(--t2)}
+.nav-tab.active-cg{color:var(--acc);border-bottom-color:var(--acc)}
+.nav-tab.active-inc{color:var(--pur);border-bottom-color:var(--pur)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.badge{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--bg3);border:1px solid var(--bd2);color:var(--t2)}
+.export-btn{font-size:12px;font-weight:500;padding:6px 13px;border-radius:7px;border:1px solid var(--bd3);background:var(--bg3);color:var(--t1);cursor:pointer}
+.export-btn:hover{background:var(--bg4);border-color:var(--acc)}
+.topbar{background:var(--bg1);border-bottom:1px solid var(--bd);padding:14px 18px}
+.filters{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.fg{display:flex;flex-direction:column;gap:4px;flex:1;min-width:100px}
+.fg label{font-size:10px;font-weight:500;color:var(--t3);text-transform:uppercase;letter-spacing:0.07em}
+.fg select{font-size:12px;padding:5px 8px;border-radius:6px;border:1px solid var(--bd2);background:var(--bg3);color:var(--t1);outline:none;width:100%}
+.fg select:focus{border-color:var(--acc)}
+.range-wrap{position:relative;height:20px}
+.range-track{position:absolute;top:50%;left:0;right:0;height:3px;background:var(--bg4);border-radius:2px;transform:translateY(-50%)}
+.range-fill{position:absolute;top:50%;height:3px;background:var(--acc2);border-radius:2px;transform:translateY(-50%)}
+.range-wrap input[type=range]{position:absolute;width:100%;top:50%;transform:translateY(-50%);appearance:none;-webkit-appearance:none;background:transparent;pointer-events:none;margin:0;padding:0}
+.range-wrap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--acc);border:2px solid var(--bg1);pointer-events:all;cursor:pointer}
+.range-wrap input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--acc);border:2px solid var(--bg1);pointer-events:all;cursor:pointer;box-shadow:none}
+.cs-slider-wrap{position:relative;height:20px}
+.cs-slider-track{position:absolute;top:50%;left:0;right:0;height:3px;background:var(--bg4);border-radius:2px;transform:translateY(-50%)}
+.cs-slider-fill{position:absolute;top:50%;left:0;height:3px;background:var(--acc2);border-radius:2px;transform:translateY(-50%)}
+.cs-slider-wrap input[type=range]{position:absolute;width:100%;top:50%;transform:translateY(-50%);appearance:none;-webkit-appearance:none;background:transparent;margin:0;padding:0}
+.cs-slider-wrap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--acc);border:2px solid var(--bg1);cursor:pointer}
+.cs-slider-wrap input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--acc);border:2px solid var(--bg1);cursor:pointer;box-shadow:none}
+.tag-wrap{display:flex;flex-direction:column;gap:4px;flex:2;min-width:180px;position:relative}
+.tag-wrap label{font-size:10px;font-weight:500;color:var(--t3);text-transform:uppercase;letter-spacing:0.07em}
+.tag-input-row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:var(--bg3);border:1px solid var(--bd2);border-radius:6px;padding:4px 7px;min-height:32px;cursor:text}
+.tag-input-row:focus-within{border-color:var(--pur)}
+.tag-pill{display:flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:20px;background:var(--pur-bg);color:var(--pur);border:1px solid #6b52c855}
+.tag-pill-x{cursor:pointer;font-size:12px;color:var(--pur);opacity:0.7}
+.tag-pill-x:hover{opacity:1}
+.tag-text-input{border:none;outline:none;background:transparent;color:var(--t1);font-size:12px;min-width:80px;flex:1}
+.tag-suggestions{position:absolute;top:100%;left:0;right:0;background:var(--bg3);border:1px solid var(--bd3);border-radius:6px;margin-top:3px;z-index:20;overflow:hidden}
+.tag-sug-item{padding:7px 10px;font-size:12px;color:var(--t2);cursor:pointer}
+.tag-sug-item:hover{background:var(--bg4);color:var(--t1)}
+.tag-sug-item mark{background:transparent;color:var(--pur);font-weight:500}
+.mid{display:flex;border-bottom:1px solid var(--bd);min-height:320px}
+.list-panel{flex:1;display:flex;flex-direction:column;min-width:0}
+.list-header-cg{display:grid;grid-template-columns:2fr 1.2fr 1fr 0.8fr;background:var(--bg2);border-bottom:1px solid var(--bd)}
+.list-header-inc{display:grid;grid-template-columns:2fr 1.2fr 1.5fr 0.8fr;background:var(--bg2);border-bottom:1px solid var(--bd)}
+.lh-cell{font-size:10px;font-weight:500;color:var(--t3);text-transform:uppercase;letter-spacing:0.07em;padding:8px 14px}
+.list-body{overflow-y:auto;max-height:320px}
+.lr-cg{display:grid;grid-template-columns:2fr 1.2fr 1fr 0.8fr;border-bottom:1px solid var(--bd);cursor:pointer;background:var(--bg0)}
+.lr-inc{display:grid;grid-template-columns:2fr 1.2fr 1.5fr 0.8fr;border-bottom:1px solid var(--bd);cursor:pointer;background:var(--bg0)}
+.lr-cg:hover,.lr-inc:hover{background:var(--bg2)}
+.lr-cg.active{background:var(--bg3);border-left:2px solid var(--acc)}
+.lr-inc.active{background:var(--bg3);border-left:2px solid var(--pur)}
+.lc{padding:10px 14px;font-size:12px;color:var(--t2);display:flex;align-items:center;overflow:hidden}
+.lc.name-col{color:var(--t1);font-weight:500;flex-direction:column;align-items:flex-start;gap:1px}
+.lc.id-col{font-family:monospace;font-size:11px;color:var(--t3)}
+.status-pill{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500;white-space:nowrap}
+.s-churned{background:var(--red-bg);color:var(--red)}
+.s-at-risk{background:var(--amb-bg);color:var(--amb)}
+.s-active{background:var(--grn-bg);color:var(--grn)}
+.streak-dots{display:flex;align-items:center;gap:2px;flex-wrap:wrap;max-width:130px}
+.sdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.sdot-ok{background:var(--grn)}
+.sdot-fail{background:var(--red)}
+.streak-mo{font-size:11px;color:var(--t2);margin-left:5px;white-space:nowrap}
+.inc-tags{display:flex;flex-wrap:wrap;gap:3px}
+.inc-tag{font-size:10px;padding:1px 7px;border-radius:20px;background:var(--pur-bg);color:var(--pur);border:1px solid #6b52c844}
+.detail-panel{width:0;overflow:hidden;background:var(--bg1);transition:width 0.18s ease;flex-shrink:0;display:flex;flex-direction:column}
+.detail-panel.open{width:300px;border-left:1px solid var(--bd);overflow-y:auto;max-height:320px}
+.detail-inner{padding:14px;display:flex;flex-direction:column;gap:11px;min-width:300px}
+.det-head{display:flex;align-items:center;gap:9px;padding-bottom:11px;border-bottom:1px solid var(--bd)}
+.avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.av-cg{background:#0c1e3a;border:1px solid #3d6fd455;color:#85b7eb}
+.av-inc{background:var(--pur-bg);border:1px solid #6b52c855;color:var(--pur)}
+.det-name{font-size:13px;font-weight:500;color:var(--t1)}
+.det-id{font-size:10px;color:var(--t3);font-family:monospace}
+.panel{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:10px 12px}
+.pcap{font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--t3);margin-bottom:7px}
+.bp-grid{display:flex;flex-wrap:wrap;gap:4px}
+.bpm{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:28px}
+.bpm span{font-size:8px;color:var(--t3);text-align:center;line-height:1.2}
+.bpi{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500}
+.bpi.ok{background:var(--grn-bg);color:var(--grn)}
+.bpi.fail{background:var(--red-bg);color:var(--red)}
+.bpi.na{background:var(--bg3);color:var(--t3)}
+.tags-row{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:10px;padding:2px 8px;border-radius:20px;border:1px solid var(--bd2);color:var(--t2);background:var(--bg3)}
+.tag.sw{border-color:#3d6fd455;color:#85b7eb;background:#0c1e3a}
+.tag.cr{border-color:#f0606044;color:#f09595;background:#2a1111}
+.tag.inc-t{border-color:#6b52c855;color:var(--pur);background:var(--pur-bg)}
+.cs-num{font-size:20px;font-weight:500;color:var(--t1)}
+.tlinks{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tlink{font-size:10px;font-family:monospace;color:var(--tel);background:var(--tel-bg);border-radius:4px;padding:2px 6px;text-decoration:none}
+.tlink:hover{text-decoration:underline}
+.insights{padding:16px 18px;background:var(--bg1)}
+.ins-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ins-title{font-size:13px;font-weight:500;color:var(--t1)}
+.igrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.icard{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:10px 13px}
+.icard-num{font-size:22px;font-weight:500;color:var(--t1)}
+.icard-lbl{font-size:11px;color:var(--t2);margin-top:2px}
+.icard-wide{grid-column:span 4;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:11px 14px}
+.theme{font-size:12px;color:var(--t2);line-height:1.6}
+.theme strong{font-weight:500;color:var(--t1)}
+.empty-row{padding:20px 14px;font-size:12px;color:var(--t3);text-align:center}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Customer analytics dashboard</h2>
+
+<div class="shell">
+  <div class="nav">
+    <div class="nav-tabs">
+      <div class="nav-tab active-cg" id="tab-cg" onclick="switchTab('cg')">Campaign generator</div>
+      <div class="nav-tab" id="tab-inc" onclick="switchTab('inc')">Incidents</div>
+    </div>
+    <div class="nav-right">
+      <span class="badge" id="count-badge">— customers</span>
+      <button class="export-btn" onclick="exportCSV()">Export to CSV</button>
+    </div>
+  </div>
+
+  <div id="topbar-cg" class="topbar">
+    <div class="filters">
+      <div class="fg">
+        <label>Product type</label>
+        <select id="f-prod"><option value="all">All products</option><option value="FA">FA</option><option value="DI">DI</option><option value="PM">PM</option></select>
+      </div>
+      <div class="fg">
+        <label>Status</label>
+        <select id="f-stat"><option value="all">All statuses</option><option value="churned" selected>Churned</option><option value="at-risk">At risk</option><option value="active">Active</option></select>
+      </div>
+      <div class="fg">
+        <label>Last successful BP</label>
+        <select id="f-lbp"><option value="all">Any time</option><option value="1">Within 1 month</option><option value="2">Within 2 months</option><option value="3">Within 3 months</option><option value="4">Within 4 months</option><option value="5">Within 5 months</option><option value="6" selected>Within 6 months</option><option value="7">Within 7 months</option><option value="8">Within 8 months</option><option value="9">Within 9 months</option><option value="10">Within 10 months</option><option value="11">Within 11 months</option><option value="12">Within 12 months</option></select>
+      </div>
+      <div class="fg">
+        <label>Product switch</label>
+        <select id="f-sw"><option value="all">Any</option><option value="yes">Has switched</option><option value="no">No switch</option></select>
+      </div>
+      <div class="fg" style="min-width:150px;max-width:180px">
+        <label>BP streak — <strong id="s1" style="color:var(--t1)">2</strong> to <strong id="s2" style="color:var(--t1)">24</strong> mo</label>
+        <div class="range-wrap">
+          <div class="range-track"></div>
+          <div class="range-fill" id="streak-fill"></div>
+          <input type="range" min="2" max="24" value="2" step="1" id="f-smin" oninput="updateStreak()">
+          <input type="range" min="2" max="24" value="24" step="1" id="f-smax" oninput="updateStreak()">
+        </div>
+      </div>
+      <div class="fg" style="min-width:120px;max-width:150px">
+        <label>CS outreach — <strong id="cs-lbl" style="color:var(--t1)">25+</strong></label>
+        <div class="cs-slider-wrap">
+          <div class="cs-slider-track"></div>
+          <div class="cs-slider-fill" id="cs-fill"></div>
+          <input type="range" min="0" max="25" value="25" step="1" id="f-cs" oninput="updateCS(this.value)">
+        </div>
+      </div>
+      <button onclick="applyCG()" style="font-size:12px;font-weight:500;padding:7px 18px;border-radius:7px;border:none;background:#f0f2f7 !important;color:#0f1117 !important;cursor:pointer;align-self:flex-end;flex-shrink:0;-webkit-appearance:none;appearance:none">Apply</button>
+    </div>
+  </div>
+
+  <div id="topbar-inc" class="topbar" style="display:none">
+    <div class="filters">
+      <div class="tag-wrap">
+        <label>Tags</label>
+        <div class="tag-input-row" onclick="document.getElementById('tag-text').focus()">
+          <div id="tag-pills"></div>
+          <input class="tag-text-input" id="tag-text" placeholder="Type to search tags..." autocomplete="off" oninput="onTagInput()" onkeydown="onTagKey(event)">
+        </div>
+        <div class="tag-suggestions" id="tag-suggestions" style="display:none"></div>
+      </div>
+      <div class="fg" style="max-width:160px">
+        <label>Customer type</label>
+        <select id="f-inc-type"><option value="all">All customers</option><option value="at-risk">At risk</option><option value="churned">Churned</option></select>
+      </div>
+      <button onclick="applyINC()" style="font-size:12px;font-weight:500;padding:7px 18px;border-radius:7px;border:none;background:#f0f2f7 !important;color:#0f1117 !important;cursor:pointer;align-self:flex-end;flex-shrink:0;-webkit-appearance:none;appearance:none">Apply</button>
+    </div>
+  </div>
+
+  <div class="mid">
+    <div class="list-panel">
+      <div id="list-header"></div>
+      <div class="list-body" id="list-body"></div>
+    </div>
+    <div class="detail-panel" id="detail-panel"></div>
+  </div>
+
+  <div class="insights">
+    <div class="ins-head">
+      <span class="ins-title">Group insights</span>
+      <span class="badge" id="group-badge">—</span>
+    </div>
+    <div class="igrid">
+      <div class="icard"><div class="icard-num" id="gi-1">—</div><div class="icard-lbl" id="gi-1l">Avg streak (months)</div></div>
+      <div class="icard"><div class="icard-num" id="gi-2">—</div><div class="icard-lbl" id="gi-2l">Had a product switch</div></div>
+      <div class="icard"><div class="icard-num" id="gi-3">—</div><div class="icard-lbl" id="gi-3l">Avg CS contacts</div></div>
+      <div class="icard"><div class="icard-num" id="gi-4">—</div><div class="icard-lbl" id="gi-4l">Churned customers</div></div>
+      <div class="icard-wide"><div style="font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--t3);margin-bottom:7px">Common themes</div><div class="theme" id="gi-theme">Apply filters to see group analysis.</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const MONTHS=['Jan 25','Feb 25','Mar 25','Apr 25','May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26'];
+const NOW=15;
+const ALL_TAGS=['Payment failure','Direct debit error','App login issue','Onboarding incomplete','Support escalation','Billing dispute','Feature not working','Account locked','Migration issue','Product confusion','API timeout','Data sync error','Rent payment late','Identity verification fail','Two-factor issue','Duplicate charge','Password reset loop','Notification error','Bank connection lost','Statement missing'];
+const RAW=[
+  {id:'A4K9R2',first:'Jordan',last:'Okafor',email:'j.okafor@email.com',product:'FA',status:'churned',switched:true,switchNote:'Switched from DI to FA in Mar 2026',streak:6,lbp:9,cs:3,tickets:['TKT-1021','TKT-1089','TKT-1204'],bp:[1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0],tags:['Payment failure','App login issue']},
+  {id:'B7M3P5',first:'Priya',last:'Sundaram',email:'p.sundaram@mail.com',product:'DI',status:'churned',switched:false,switchNote:null,streak:4,lbp:8,cs:1,tickets:['TKT-0892'],bp:[0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0],tags:['Direct debit error']},
+  {id:'C2N8Q1',first:'Marcus',last:'Delacroix',email:'m.delacroix@inbox.com',product:'FA',status:'at-risk',switched:true,switchNote:'Switched from PM to FA in Jan 2026',streak:8,lbp:13,cs:5,tickets:['TKT-2011','TKT-2045','TKT-2101','TKT-2188','TKT-2230'],bp:[1,1,1,1,1,1,1,1,0,0,0,0,0,1,0,0],tags:['Support escalation','Billing dispute','Migration issue']},
+  {id:'D5L6T4',first:'Amara',last:'Nwosu',email:'amara.n@webmail.com',product:'FA',status:'churned',switched:true,switchNote:'Switched from DI to FA in Feb 2026',streak:5,lbp:10,cs:2,tickets:['TKT-1550','TKT-1601'],bp:[0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0],tags:['Payment failure','Product confusion']},
+  {id:'E1W7V9',first:'Liam',last:'Ferreira',email:'lferreira@post.com',product:'DI',status:'churned',switched:false,switchNote:null,streak:3,lbp:7,cs:0,tickets:[],bp:[1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0],tags:['Onboarding incomplete']},
+  {id:'F8X2U3',first:'Sena',last:'Adjei',email:'s.adjei@cloudmail.com',product:'PM',status:'at-risk',switched:false,switchNote:null,streak:7,lbp:14,cs:4,tickets:['TKT-1702','TKT-1788','TKT-1850','TKT-1901'],bp:[0,0,1,1,1,1,1,1,1,0,1,0,0,0,1,0],tags:['API timeout','Data sync error','Feature not working']},
+  {id:'G3Y5S8',first:'Elena',last:'Vasquez',email:'e.vasquez@mailer.com',product:'FA',status:'churned',switched:true,switchNote:'Switched from DI to FA in Apr 2026',streak:9,lbp:11,cs:2,tickets:['TKT-0441','TKT-0590'],bp:[1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0],tags:['Payment failure','Rent payment late']},
+  {id:'H6Z4R7',first:'Kofi',last:'Mensah',email:'kmensah@netpost.com',product:'DI',status:'churned',switched:false,switchNote:null,streak:2,lbp:6,cs:1,tickets:['TKT-0320'],bp:[0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0],tags:['Account locked','Identity verification fail']},
+  {id:'I9A1B6',first:'Yuki',last:'Tanaka',email:'y.tanaka@quickmail.com',product:'FA',status:'churned',switched:true,switchNote:'Switched from DI to FA in Mar 2026',streak:6,lbp:9,cs:3,tickets:['TKT-1310','TKT-1422','TKT-1500'],bp:[1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0],tags:['Payment failure','Two-factor issue']},
+  {id:'J2C3D0',first:'Nadia',last:'Okonkwo',email:'n.okonkwo@inboxco.com',product:'PM',status:'churned',switched:false,switchNote:null,streak:4,lbp:8,cs:2,tickets:['TKT-0781','TKT-0840'],bp:[0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0],tags:['Direct debit error','Billing dispute']},
+  {id:'K5E7F2',first:'Diego',last:'Salinas',email:'d.salinas@mail.net',product:'FA',status:'at-risk',switched:true,switchNote:'Switched from PM to FA in Jan 2026',streak:5,lbp:14,cs:6,tickets:['TKT-2301','TKT-2355','TKT-2410','TKT-2488','TKT-2530','TKT-2600'],bp:[0,0,1,1,1,0,1,1,0,0,1,0,0,1,0,0],tags:['Support escalation','App login issue','Feature not working']},
+  {id:'L8G0H4',first:'Imani',last:'Diallo',email:'i.diallo@maildrop.io',product:'DI',status:'churned',switched:false,switchNote:null,streak:3,lbp:7,cs:1,tickets:['TKT-0150'],bp:[0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0],tags:['Onboarding incomplete','Product confusion']},
+  {id:'M3R7T9',first:'Aaliyah',last:'Thornton',email:'a.thornton@fastmail.com',product:'FA',status:'churned',switched:false,switchNote:null,streak:7,lbp:10,cs:2,tickets:['TKT-1820','TKT-1855'],bp:[0,0,0,1,1,1,1,1,1,1,0,0,0,0,0,0],tags:['Duplicate charge','Payment failure']},
+  {id:'N9Q2W4',first:'Tobias',last:'Kirchner',email:'t.kirchner@proton.me',product:'DI',status:'at-risk',switched:true,switchNote:'Switched from FA to DI in Dec 2025',streak:5,lbp:14,cs:3,tickets:['TKT-2700','TKT-2741','TKT-2780'],bp:[1,1,1,0,0,1,1,1,1,1,0,0,0,0,1,0],tags:['Bank connection lost','Direct debit error']},
+  {id:'O6V1X3',first:'Simone',last:'Beaumont',email:'s.beaumont@outlook.com',product:'PM',status:'active',switched:false,switchNote:null,streak:12,lbp:15,cs:0,tickets:[],bp:[1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1],tags:['Notification error']},
+  {id:'P2Y8Z5',first:'Ren',last:'Nakagawa',email:'r.nakagawa@email.jp',product:'FA',status:'churned',switched:true,switchNote:'Switched from DI to FA in Jan 2026',streak:4,lbp:12,cs:4,tickets:['TKT-0910','TKT-0955','TKT-1002','TKT-1044'],bp:[0,0,1,1,1,1,0,0,0,0,0,0,0,1,0,0],tags:['Migration issue','API timeout','Statement missing']},
+  {id:'Q5A0C7',first:'Fatima',last:'Al-Rashid',email:'f.alrashid@gmail.com',product:'DI',status:'churned',switched:false,switchNote:null,streak:6,lbp:9,cs:2,tickets:['TKT-0610','TKT-0688'],bp:[1,1,1,0,0,0,1,1,1,1,0,0,0,0,0,0],tags:['Password reset loop','Account locked']},
+  {id:'R8D3E1',first:'Calvin',last:'Osei',email:'c.osei@webpost.org',product:'FA',status:'at-risk',switched:false,switchNote:null,streak:10,lbp:14,cs:1,tickets:['TKT-3100'],bp:[0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0],tags:['Feature not working']},
+  {id:'S1F6G4',first:'Mei',last:'Lindqvist',email:'m.lindqvist@nord.se',product:'PM',status:'churned',switched:true,switchNote:'Switched from DI to PM in Nov 2025',streak:3,lbp:7,cs:5,tickets:['TKT-1400','TKT-1430','TKT-1460','TKT-1488','TKT-1511'],bp:[0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0],tags:['Support escalation','Billing dispute','Data sync error']},
+  {id:'T4H9I2',first:'Omar',last:'Castellanos',email:'o.castellanos@correo.mx',product:'DI',status:'churned',switched:false,switchNote:null,streak:5,lbp:8,cs:3,tickets:['TKT-0200','TKT-0244','TKT-0290'],bp:[0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0],tags:['Rent payment late','Payment failure','Identity verification fail']},
+  {id:'U7J0K6',first:'Ingrid',last:'Hoffmann',email:'i.hoffmann@web.de',product:'FA',status:'churned',switched:true,switchNote:'Switched from PM to FA in Feb 2026',streak:8,lbp:10,cs:2,tickets:['TKT-2900','TKT-2933'],bp:[0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0],tags:['App login issue','Two-factor issue']},
+  {id:'V3L5M8',first:'Kwame',last:'Asante',email:'k.asante@accra.net',product:'PM',status:'at-risk',switched:false,switchNote:null,streak:6,lbp:13,cs:4,tickets:['TKT-3200','TKT-3250','TKT-3280','TKT-3310'],bp:[0,0,0,0,0,0,1,1,1,1,1,1,0,1,0,0],tags:['Direct debit error','Bank connection lost']},
+  {id:'W9N2O0',first:'Chiara',last:'Ferretti',email:'c.ferretti@posta.it',product:'FA',status:'churned',switched:false,switchNote:null,streak:4,lbp:6,cs:1,tickets:['TKT-0480'],bp:[0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0],tags:['Duplicate charge','Statement missing']},
+  {id:'X6P4Q1',first:'Adaeze',last:'Eze',email:'a.eze@naija.ng',product:'DI',status:'active',switched:true,switchNote:'Switched from FA to DI in Oct 2025',streak:11,lbp:15,cs:0,tickets:[],bp:[0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1],tags:['Onboarding incomplete']},
+  {id:'Y2S7T3',first:'Henrik',last:'Baardsen',email:'h.baardsen@brreg.no',product:'PM',status:'churned',switched:true,switchNote:'Switched from DI to PM in Mar 2026',streak:3,lbp:9,cs:6,tickets:['TKT-1600','TKT-1640','TKT-1680','TKT-1710','TKT-1750','TKT-1790'],bp:[0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0],tags:['Support escalation','Billing dispute','Product confusion','Password reset loop']},
+];
+
+let currentTab='cg',filteredCG=[...RAW],filteredINC=[...RAW],selectedId=null,selectedTags=[];
+
+function switchTab(t){
+  currentTab=t;selectedId=null;closeDetail();
+  document.getElementById('tab-cg').className='nav-tab'+(t==='cg'?' active-cg':'');
+  document.getElementById('tab-inc').className='nav-tab'+(t==='inc'?' active-inc':'');
+  document.getElementById('topbar-cg').style.display=t==='cg'?'':'none';
+  document.getElementById('topbar-inc').style.display=t==='inc'?'':'none';
+  renderList();renderInsights();
+}
+
+function updateStreak(){
+  const mn=document.getElementById('f-smin'),mx=document.getElementById('f-smax');
+  let lo=+mn.value,hi=+mx.value;
+  if(lo>hi){mn.value=hi;lo=hi;}
+  document.getElementById('s1').textContent=lo;document.getElementById('s2').textContent=hi;
+  const pct=v=>((v-2)/(24-2))*100;
+  const f=document.getElementById('streak-fill');
+  f.style.left=pct(lo)+'%';f.style.width=(pct(hi)-pct(lo))+'%';
+}
+
+function updateCS(v){
+  const n=parseInt(v);
+  document.getElementById('cs-lbl').textContent=n===25?'25+':n;
+  document.getElementById('cs-fill').style.width=(n/25)*100+'%';
+}
+
+function applyCG(){
+  const prod=document.getElementById('f-prod').value;
+  const stat=document.getElementById('f-stat').value;
+  const smin=+document.getElementById('f-smin').value;
+  const smax=+document.getElementById('f-smax').value;
+  const lbp=document.getElementById('f-lbp').value;
+  const sw=document.getElementById('f-sw').value;
+  const csv=+document.getElementById('f-cs').value;
+  filteredCG=RAW.filter(c=>{
+    if(prod!=='all'&&c.product!==prod)return false;
+    if(stat!=='all'&&c.status!==stat)return false;
+    if(c.streak<smin||c.streak>smax)return false;
+    if(lbp!=='all'&&(NOW-c.lbp)>+lbp)return false;
+    if(sw==='yes'&&!c.switched)return false;
+    if(sw==='no'&&c.switched)return false;
+    if(csv<25&&c.cs>csv)return false;
+    return true;
+  });
+  selectedId=null;closeDetail();renderList();renderInsights();
+}
+
+function applyINC(){
+  const type=document.getElementById('f-inc-type').value;
+  filteredINC=RAW.filter(c=>{
+    if(selectedTags.length&&!selectedTags.some(t=>c.tags.includes(t)))return false;
+    if(type!=='all'&&c.status!==type)return false;
+    return true;
+  });
+  selectedId=null;closeDetail();renderList();renderInsights();
+}
+
+function onTagInput(){
+  const val=document.getElementById('tag-text').value.trim().toLowerCase();
+  const sug=document.getElementById('tag-suggestions');
+  if(!val){sug.style.display='none';return;}
+  const matches=ALL_TAGS.filter(t=>t.toLowerCase().includes(val)&&!selectedTags.includes(t));
+  if(!matches.length){sug.style.display='none';return;}
+  sug.innerHTML=matches.map(t=>`<div class="tag-sug-item" onclick="addTag('${t}')">${t.replace(new RegExp('('+val+')','gi'),'<mark>$1</mark>')}</div>`).join('');
+  sug.style.display='block';
+}
+
+function onTagKey(e){if(e.key==='Escape')document.getElementById('tag-suggestions').style.display='none';}
+function addTag(t){if(!selectedTags.includes(t))selectedTags.push(t);document.getElementById('tag-text').value='';document.getElementById('tag-suggestions').style.display='none';renderTagPills();}
+function removeTag(t){selectedTags=selectedTags.filter(x=>x!==t);renderTagPills();}
+function renderTagPills(){document.getElementById('tag-pills').innerHTML=selectedTags.map(t=>`<span class="tag-pill">${t}<span class="tag-pill-x" onclick="removeTag('${t}')">x</span></span>`).join('');}
+
+function renderList(){
+  const data=currentTab==='cg'?filteredCG:filteredINC;
+  const n=data.length;
+  document.getElementById('count-badge').textContent=n+' customer'+(n===1?'':'s');
+  const hdr=document.getElementById('list-header');
+  const body=document.getElementById('list-body');
+  if(currentTab==='cg'){
+    hdr.innerHTML=`<div class="list-header-cg"><div class="lh-cell">Name</div><div class="lh-cell">Customer ID</div><div class="lh-cell">Streak</div><div class="lh-cell">Status</div></div>`;
+    if(!n){body.innerHTML='<div class="empty-row">No customers match the current filters</div>';return;}
+    body.innerHTML=data.map(c=>{
+      const sCls=c.status==='churned'?'s-churned':c.status==='at-risk'?'s-at-risk':'s-active';
+      const dots=c.bp.map(v=>`<div class="sdot ${v===1?'sdot-ok':'sdot-fail'}"></div>`).join('');
+      return`<div class="lr-cg${selectedId===c.id?' active':''}" onclick="sel('${c.id}')"><div class="lc name-col"><span>${c.first} ${c.last}</span><span style="font-size:10px;color:var(--t3)">${c.email}</span></div><div class="lc id-col">${c.id}</div><div class="lc"><div class="streak-dots">${dots}<span class="streak-mo">${c.streak}mo</span></div></div><div class="lc"><span class="status-pill ${sCls}">${c.status}</span></div></div>`;
+    }).join('');
+  } else {
+    hdr.innerHTML=`<div class="list-header-inc"><div class="lh-cell">Name</div><div class="lh-cell">Customer ID</div><div class="lh-cell">Incident tags</div><div class="lh-cell">Status</div></div>`;
+    if(!n){body.innerHTML='<div class="empty-row">No customers match the current filters</div>';return;}
+    body.innerHTML=data.map(c=>{
+      const sCls=c.status==='churned'?'s-churned':c.status==='at-risk'?'s-at-risk':'s-active';
+      const tagHtml=c.tags.slice(0,2).map(t=>`<span class="inc-tag">${t}</span>`).join('')+(c.tags.length>2?`<span class="inc-tag">+${c.tags.length-2}</span>`:'');
+      return`<div class="lr-inc${selectedId===c.id?' active':''}" onclick="sel('${c.id}')"><div class="lc name-col"><span>${c.first} ${c.last}</span><span style="font-size:10px;color:var(--t3)">${c.email}</span></div><div class="lc id-col">${c.id}</div><div class="lc"><div class="inc-tags">${tagHtml}</div></div><div class="lc"><span class="status-pill ${sCls}">${c.status}</span></div></div>`;
+    }).join('');
+  }
+}
+
+function closeDetail(){const dp=document.getElementById('detail-panel');dp.classList.remove('open');dp.innerHTML='';selectedId=null;}
+
+function sel(id){
+  if(selectedId===id){closeDetail();renderList();return;}
+  selectedId=id;renderList();renderDetail(RAW.find(x=>x.id===id));
+}
+
+function renderDetail(c){
+  const el=document.getElementById('detail-panel');
+  el.classList.add('open');
+  const isInc=currentTab==='inc';
+  const bpH=MONTHS.map((m,i)=>{
+    let cls='na',sym='–';
+    if(c.bp[i]===1){cls='ok';sym='✓';}
+    else if(c.bp[i]===0&&i<=c.lbp+2){cls='fail';sym='✕';}
+    const p=m.split(' ');
+    return`<div class="bpm"><div class="bpi ${cls}">${sym}</div><span>${p[0]}<br>'${p[1]}</span></div>`;
+  }).join('');
+  const jH=c.switchNote?`<span class="tag sw">${c.switchNote}</span>`:'<span class="tag">No switch recorded</span>';
+  const crT=c.cs>=4?'<span class="tag cr">High CS volume</span>':'';
+  const sCls=c.status==='churned'?'s-churned':c.status==='at-risk'?'s-at-risk':'s-active';
+  el.innerHTML=`<div class="detail-inner"><div class="det-head"><div class="avatar ${isInc?'av-inc':'av-cg'}">${c.first[0]}${c.last[0]}</div><div style="min-width:0;flex:1"><div class="det-name">${c.first} ${c.last}</div><div class="det-id">${c.id}</div></div><span class="status-pill ${sCls}">${c.status}</span></div>${isInc?`<div class="panel"><div class="pcap">Incident tags</div><div class="tags-row">${c.tags.map(t=>`<span class="tag inc-t">${t}</span>`).join('')}</div></div>`:''}<div class="panel"><div class="pcap">BP success window</div><div class="bp-grid">${bpH}</div></div><div class="panel"><div class="pcap">Journey insights</div><div class="tags-row">${jH}${crT}</div></div><div class="panel"><div class="pcap">Customer outreach</div><div style="display:flex;align-items:baseline;gap:5px"><span class="cs-num">${c.cs}</span><span style="font-size:11px;color:var(--t2)">contact${c.cs===1?'':'s'}</span></div><div class="tlinks">${c.tickets.length?c.tickets.map(t=>`<a class="tlink" href="#">${t}</a>`).join(''):'<span style="font-size:10px;color:var(--t3)">No tickets</span>'}</div></div></div>`;
+}
+
+function renderInsights(){
+  const data=currentTab==='cg'?filteredCG:filteredINC;
+  const n=data.length;
+  document.getElementById('group-badge').textContent='Analyzing '+n+' customer'+(n===1?'':'s');
+  if(currentTab==='cg'){
+    document.getElementById('gi-1l').textContent='Avg streak (months)';document.getElementById('gi-2l').textContent='Had a product switch';document.getElementById('gi-3l').textContent='Avg CS contacts';document.getElementById('gi-4l').textContent='Churned customers';
+  } else {
+    document.getElementById('gi-1l').textContent='Avg CS contacts';document.getElementById('gi-2l').textContent='Unique tags';document.getElementById('gi-3l').textContent='At-risk customers';document.getElementById('gi-4l').textContent='Churned customers';
+  }
+  if(!n){['gi-1','gi-2','gi-3','gi-4'].forEach(id=>document.getElementById(id).textContent='—');document.getElementById('gi-theme').innerHTML='Apply filters to see group analysis.';return;}
+  if(currentTab==='cg'){
+    const avgS=(data.reduce((a,c)=>a+c.streak,0)/n).toFixed(1);
+    const swP=Math.round(data.filter(c=>c.switched).length/n*100);
+    const avgC=(data.reduce((a,c)=>a+c.cs,0)/n).toFixed(1);
+    const churnN=data.filter(c=>c.status==='churned').length;
+    document.getElementById('gi-1').textContent=avgS;document.getElementById('gi-2').textContent=swP+'%';document.getElementById('gi-3').textContent=avgC;document.getElementById('gi-4').textContent=churnN+' / '+n;
+    const hcs=data.filter(c=>c.cs>=3).length;const difa=data.filter(c=>c.switchNote&&c.switchNote.includes('DI to FA')).length;
+    document.getElementById('gi-theme').innerHTML=`<strong>DI → FA switch</strong> affects ${difa} of ${n} customers (${Math.round(difa/n*100)}%). <strong>High CS outreach</strong> (3+ contacts) in ${hcs} of ${n} cases (${Math.round(hcs/n*100)}%). Avg streak before churn: <strong>${avgS} months</strong>.`;
+  } else {
+    const avgC=(data.reduce((a,c)=>a+c.cs,0)/n).toFixed(1);
+    const allTags=data.flatMap(c=>c.tags);const uniqueTags=new Set(allTags).size;
+    const atRisk=data.filter(c=>c.status==='at-risk').length;const churnN=data.filter(c=>c.status==='churned').length;
+    document.getElementById('gi-1').textContent=avgC;document.getElementById('gi-2').textContent=uniqueTags;document.getElementById('gi-3').textContent=atRisk+' / '+n;document.getElementById('gi-4').textContent=churnN+' / '+n;
+    const tagCounts={};allTags.forEach(t=>tagCounts[t]=(tagCounts[t]||0)+1);
+    const top=Object.entries(tagCounts).sort((a,b)=>b[1]-a[1]).slice(0,3);
+    document.getElementById('gi-theme').innerHTML=`Most common incident tags: ${top.map(([t,c])=>`<strong>${t}</strong> (${c})`).join(', ')}. <strong>${Math.round(churnN/n*100)}%</strong> of customers in this view have churned. High CS contact volume (3+) affects <strong>${Math.round(data.filter(c=>c.cs>=3).length/n*100)}%</strong> of this group.`;
+  }
+}
+
+function exportCSV(){
+  const data=currentTab==='cg'?filteredCG:filteredINC;
+  const rows=[['First name','Last name','Customer ID','Contact email'],...data.map(c=>[c.first,c.last,c.id,c.email])];
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=(currentTab==='cg'?'winback_campaign':'incidents')+'_list.csv';
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},100);
+}
+
+updateStreak();updateCS(25);applyCG();applyINC();
+
+document.querySelectorAll('button[onclick="applyCG()"], button[onclick="applyINC()"]').forEach(btn=>{
+  btn.style.cssText='font-size:12px;font-weight:500;padding:7px 18px;border-radius:7px;border:none;background:#f0f2f7;color:#0f1117;cursor:pointer;align-self:flex-end;flex-shrink:0;-webkit-appearance:none;appearance:none';
+});
+</script>
